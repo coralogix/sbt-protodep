@@ -2,31 +2,31 @@ name: CI
 on:
   pull_request:
   push:
+permissions:
+  contents: read
 jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - name: Setup Scala
         uses: olafurpg/setup-scala@v14
         with:
           java-version: "openjdk@1.17"
       - name: Coursier cache
         uses: coursier/cache-action@v8
-      - name: Setup SSH
-        uses: webfactory/ssh-agent@v0.9.0
-        with:
-          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
       - name: Build and test
         run: |
           sbt -v -J-Xms2048M -J-Xmx2048M -J-Xss6M -J-XX:ReservedCodeCacheSize=256M -J-Dfile.encoding=UTF-8 clean scalafmtCheckAll test scripted
         env:
-          PROTOFETCH_GIT_PROTOCOL: ssh
+          PROTOFETCH_GIT_PROTOCOL: https
       - name: Cleanup
         run: |
           rm -rf "$HOME/.ivy2/local" || true
-          find $HOME/Library/Caches/Coursier/v1        -name "ivydata-*.properties" -delete || true
-          find $HOME/.ivy2/cache                       -name "ivydata-*.properties" -delete || true
-          find $HOME/.cache/coursier/v1                -name "ivydata-*.properties" -delete || true
-          find $HOME/.sbt
+          find "$HOME"/Library/Caches/Coursier/v1        -name "ivydata-*.properties" -delete || true
+          find "$HOME"/.ivy2/cache                       -name "ivydata-*.properties" -delete || true
+          find "$HOME"/.cache/coursier/v1                -name "ivydata-*.properties" -delete || true
+          find "$HOME"/.sbt

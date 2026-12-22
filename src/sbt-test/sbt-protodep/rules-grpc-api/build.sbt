@@ -1,6 +1,5 @@
 logLevel := Level.Debug
 
-Global / protodepUseHttps := false
 enablePlugins(Protodep)
 
 ThisBuild / scalaVersion := "2.13.12"

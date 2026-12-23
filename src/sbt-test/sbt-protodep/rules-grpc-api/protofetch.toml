@@ -1,8 +1,0 @@
-name = "grpc-health"
-proto_out_dir = "./grpc-deps/target/protobuf_external_src"
-
-[grpc-proto]
-url = "github.com/grpc/grpc-proto"
-revision = "a0515b76877ff1298b0f430198043705a216541d"
-protocol = "https"
-allow_policies = ["grpc/health/v1/*"]

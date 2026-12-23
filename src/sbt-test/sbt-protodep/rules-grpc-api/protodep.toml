@@ -1,5 +1,6 @@
 proto_outdir = "./grpc-deps/target/protobuf_external_src"
 
 [[dependencies]]
-target = "github.com/coralogix/rules-api-protobuf/"
-revision = "v0.9"
+target = "github.com/grpc/grpc-proto/grpc/health/v1"
+path = "grpc/health/v1"
+revision = "a0515b76877ff1298b0f430198043705a216541d"
